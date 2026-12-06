@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — Solana token launch radar</title>
+<meta name="description" content="Launch Radar tracks the newest token launches on Solana: live board, risk scores, protocol breakdown. Snapshot data from DexScreener.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="dot"></span><b>LAUNCH <em>RADAR</em></b><span>SOLANA · TOKEN LAUNCHES</span></div>
+    <nav class="main">
+      <a class="on" href="index.html">BOARD</a>
+      <a href="protocol.html">PROTOCOLS</a>
+      <a href="filtered.html">LOW-RISK</a>
+    </nav>
+    <div class="top-right"><span class="live">LIVE</span><span>SNAPSHOT %%STAMP%%</span><span id="clock">UTC --:--:--</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>New token launches, <em>on radar.</em></h1>
+    <p class="lede">Every fresh Solana launch, scored the moment it appears. <b>21 launches</b> tracked in this snapshot — ranked by 24h volume, screened for low liquidity, sell pressure and pump behaviour. Data: DexScreener public API.</p>
+  </section>
+
+  <section class="stats">%%STATS%%</section>
+
+  <section class="mid">
+    <div class="card">
+      <h2>RADAR SWEEP <b>21 BLIPS</b></h2>
+      <canvas id="radar"></canvas>
+      <div class="legend">
+        <span><i style="background:#2bffa3"></i>Score ≥ 70 · low risk</span>
+        <span><i style="background:#ffb224"></i>55–69 · watch</span>
+        <span><i style="background:#ff5252"></i>&lt; 55 · high risk</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>HOT RIGHT NOW <b>BY 24H VOLUME</b></h2>
+      %%HOT%%
+      <p style="margin-top:10px;font-size:12px;color:var(--muted)">Top 5 of 21 launches by 24-hour trading volume. ELFONT and SCUM alone move over $780k a day — on market caps under $6k.</p>
+    </div>
+    <div class="card">
+      <h2>PROTOCOL SHARE <b>WHERE LAUNCHES LIVE</b></h2>
+      <table class="board" style="margin-top:0;border:0">
+        <thead><tr><th>PROTOCOL</th><th class="num">N</th><th>SHARE</th><th class="num">VOL 24H</th></tr></thead>
+        <tbody>
+          %%PROTO_ROWS_SLIM%%
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="title">LAUNCH BOARD <span id="row-count">%%COUNT%% shown</span></div>
+    <button class="chip on" data-filter="all">ALL <b>%%COUNT%%</b></button>
+    <button class="chip" data-filter="fresh">FRESH</button>
+    <button class="chip" data-filter="lowliq">LOW LIQ</button>
+    <button class="chip" data-filter="graduated">GRADUATED</button>
+    <button class="chip" data-filter="safe">SCORE ≥ 65</button>
+    <input id="search" type="search" placeholder="Search symbol or name…" aria-label="Search launches">
+  </div>
+
+  <table class="board">
+    <thead><tr>
+      <th class="num" data-sort="rank">#</th><th>TOKEN</th><th class="num" data-sort="age">AGE</th>
+      <th class="num" data-sort="price">PRICE</th><th class="num" data-sort="mcap">MCAP</th>
+      <th class="num" data-sort="liq">LIQUIDITY</th><th class="num" data-sort="vol">VOL 24H</th>
+      <th>BUYS / SELLS 24H</th><th class="num" data-sort="chg">24H %</th>
+      <th data-sort="score">RISK SCORE</th><th>FLAGS</th>
+    </tr></thead>
+    <tbody>
+%%ROWS%%
+    </tbody>
+  </table>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h3>HOW THE RISK SCORE WORKS</h3>
+        <p>Each launch scores 0–100 from five equal parts (20 points each): <b>liquidity depth</b> (deeper is safer), <b>buy share</b> of 24h trades, <b>volume health</b> (volume vs market cap), <b>age</b> (older is steadier) and <b>price stability</b> (wild 24h moves cost points). 70+ is LOW RISK, 55–69 is WATCH, under 55 is HIGH RISK. It is a heuristic screen, not investment advice.</p>
+        <p>Flags: <b>FRESH</b> launched under an hour ago · <b>LOW LIQ</b> under $5k liquidity or market cap · <b>SELL HEAVY</b> sells over 60% of trades · <b>VOL SPIKE</b> 24h volume over 5× market cap · <b>PUMP / DUMP</b> extreme 24h move · <b>GRADUATED</b> migrated to Raydium.</p>
+      </div>
+      <div>
+        <h3>DATA &amp; METHOD</h3>
+        <p>Snapshot: <code>%%STAMP%%</code> · Source: DexScreener public API (latest token profiles + pair data, Solana) · <code>main.ts</code> rebuilds this page from <code>data/launches.json</code> — rerun it any time for a fresh snapshot. Prices and volumes are the pairs' own figures at snapshot time; bonding-curve coins show “bonding” instead of a liquidity number.</p>
+        <p>Built by an AI agent for make.fun's “Build the best token launch radar” bounty. Not financial advice. Never buy a coin because a radar blip is green.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="radar-blips">%%RADAR%%</script>
+<script type="application/json" id="radar-data">%%DATA_JSON%%</script>
+<script src="app.js"></script>
+</body>
+</html>

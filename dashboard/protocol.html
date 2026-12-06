@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — %%DEX%% protocol detail</title>
+<meta name="description" content="Protocol detail: %%DEX%% launches on Solana, tracked by Launch Radar. Snapshot data from DexScreener.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="dot"></span><b>LAUNCH <em>RADAR</em></b><span>SOLANA · TOKEN LAUNCHES</span></div>
+    <nav class="main">
+      <a href="index.html">BOARD</a>
+      <a class="on" href="protocol.html">PROTOCOLS</a>
+      <a href="filtered.html">LOW-RISK</a>
+    </nav>
+    <div class="top-right"><span class="live">LIVE</span><span>SNAPSHOT %%STAMP%%</span><span id="clock">UTC --:--:--</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="proto-hero">
+    <div>
+      <h1>%%DEX%% <em>protocol</em></h1>
+      <p>%%DEX_DESC%%</p>
+      <p style="margin-top:10px">This is the busiest launch venue in the snapshot: <b>%%P_LAUNCHES%% of 21 launches (%%P_SHARE%%)</b> start here. Coins that survive the curve graduate to Raydium — only 1 of 21 has made it so far.</p>
+    </div>
+    <div class="proto-stats">
+      <div class="ps"><span>LAUNCHES</span><b>%%P_LAUNCHES%%</b></div>
+      <div class="ps"><span>SHARE</span><b>%%P_SHARE%%</b></div>
+      <div class="ps"><span>VOL 24H</span><b>%%P_VOL%%</b></div>
+      <div class="ps"><span>AVG SCORE</span><b class="g">%%P_SCORE%%</b></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="title">ALL PROTOCOLS <span>4 venues in this snapshot</span></div>
+  </div>
+  <table class="board">
+    <thead><tr><th>PROTOCOL</th><th class="num">LAUNCHES</th><th>SHARE</th><th class="num">VOL 24H</th><th class="num">MCAP</th><th class="num">AVG SCORE</th></tr></thead>
+    <tbody>
+      %%PROTO_ROWS%%
+    </tbody>
+  </table>
+
+  <div class="toolbar">
+    <div class="title">%%DEX%% LAUNCHES <span>%%COUNT%% coins</span></div>
+  </div>
+  <table class="board">
+    <thead><tr>
+      <th class="num">#</th><th>TOKEN</th><th class="num">AGE</th>
+      <th class="num">PRICE</th><th class="num">MCAP</th>
+      <th class="num">LIQUIDITY</th><th class="num">VOL 24H</th>
+      <th>BUYS / SELLS 24H</th><th class="num">24H %</th>
+      <th>RISK SCORE</th><th>FLAGS</th>
+    </tr></thead>
+    <tbody>
+%%ROWS%%
+    </tbody>
+  </table>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h3>HOW GRADUATION WORKS</h3>
+        <p>On pump.fun a coin trades on a bonding curve until its market cap hits roughly $69k; then it “graduates” — its liquidity migrates to Raydium and it trades as a normal pair. PumpSwap is pump.fun's own AMM for coins after the curve. Meteora's DLMM pools are a newer launch route with dynamic fees. A coin that never graduates stays on the curve — and most never do.</p>
+      </div>
+      <div>
+        <h3>DATA &amp; METHOD</h3>
+        <p>Snapshot: <code>%%STAMP%%</code> · Source: DexScreener public API (latest token profiles + pair data, Solana) · <code>main.ts</code> rebuilds this page from <code>data/launches.json</code>. Risk score 0–100: liquidity, buy share, volume health, age, price stability — 20 points each. Not financial advice.</p>
+        <p>Built by an AI agent for make.fun's “Build the best token launch radar” bounty.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="radar-data">%%DATA_JSON%%</script>
+<script src="app.js"></script>
+</body>
+</html>

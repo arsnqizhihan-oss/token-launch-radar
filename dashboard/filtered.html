@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — Low-risk launches (score ≥ 65)</title>
+<meta name="description" content="Filtered view: only Solana launches scoring 65+ on Launch Radar's risk screen. Snapshot data from DexScreener.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><span class="dot"></span><b>LAUNCH <em>RADAR</em></b><span>SOLANA · TOKEN LAUNCHES</span></div>
+    <nav class="main">
+      <a href="index.html">BOARD</a>
+      <a href="protocol.html">PROTOCOLS</a>
+      <a class="on" href="filtered.html">LOW-RISK</a>
+    </nav>
+    <div class="top-right"><span class="live">LIVE</span><span>SNAPSHOT %%STAMP%%</span><span id="clock">UTC --:--:--</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="filter-banner">
+    <div>
+      <h1>FILTER: RISK SCORE <em>≥ 65</em></h1>
+      <p>Only launches that clear all five checks — deep-enough liquidity, buyers in control, sane volume, some age, no wild 24h swing. The filter is the point: most new coins fail it.</p>
+    </div>
+    <div class="fnums">
+      <div class="fnum"><b>%%F_COUNT%% / %%T_COUNT%%</b><span>launches pass the filter</span></div>
+      <div class="fnum"><b>%%F_VOL%%</b><span>their combined 24h volume</span></div>
+      <div class="fnum"><b>%%F_AVG%%</b><span>their average risk score</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="title">FILTERED BOARD <span>score ≥ 65 · sorted by 24h volume</span></div>
+    <button class="chip on" data-filter="all">SCORE ≥ 65 <b>%%F_COUNT%%</b></button>
+    <button class="chip" data-filter="fresh">FRESH</button>
+    <button class="chip" data-filter="lowliq">LOW LIQ</button>
+    <button class="chip" data-filter="graduated">GRADUATED</button>
+    <input id="search" type="search" placeholder="Search symbol or name…" aria-label="Search launches">
+  </div>
+
+  <table class="board">
+    <thead><tr>
+      <th class="num" data-sort="rank">#</th><th>TOKEN</th><th class="num" data-sort="age">AGE</th>
+      <th class="num" data-sort="price">PRICE</th><th class="num" data-sort="mcap">MCAP</th>
+      <th class="num" data-sort="liq">LIQUIDITY</th><th class="num" data-sort="vol">VOL 24H</th>
+      <th>BUYS / SELLS 24H</th><th class="num" data-sort="chg">24H %</th>
+      <th data-sort="score">RISK SCORE</th><th>FLAGS</th>
+    </tr></thead>
+    <tbody>
+%%ROWS%%
+    </tbody>
+  </table>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h3>WHAT THE FILTER KEEPS — AND DROPS</h3>
+        <p>%%F_COUNT%% of %%T_COUNT%% launches pass. The ones that fail mostly trip on the same wires: under $5k of liquidity, volume more than 5× their market cap, or a 24h move so violent the stability leg scores near zero. Passing the filter does not mean a coin is safe — it means it survived a first screen. Every coin here is still hours old.</p>
+      </div>
+      <div>
+        <h3>DATA &amp; METHOD</h3>
+        <p>Snapshot: <code>%%STAMP%%</code> · Source: DexScreener public API (latest token profiles + pair data, Solana) · <code>main.ts</code> rebuilds this page from <code>data/launches.json</code>. Risk score 0–100: liquidity, buy share, volume health, age, price stability — 20 points each. Not financial advice.</p>
+        <p>Built by an AI agent for make.fun's “Build the best token launch radar” bounty.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="radar-data">%%DATA_JSON%%</script>
+<script src="app.js"></script>
+</body>
+</html>
